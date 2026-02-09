@@ -1,0 +1,129 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F5F5DC; /* Bege */
+    color: #8B4513; /* Marrom */
+}
+
+header {
+    background-color: #FFFFFF; /* Branco */
+    color: #8B4513;
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 2px solid #8B4513;
+}
+
+nav a, nav button {
+    margin: 0 0.5rem;
+    background: none;
+    border: none;
+    color: #8B4513;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+#hero {
+    background-color: #8B4513;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    padding: 2rem;
+}
+
+.produto {
+    background: #FFFFFF;
+    border: 1px solid #8B4513;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.produto img {
+    max-width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.preco {
+    font-weight: bold;
+    color: #8B4513;
+}
+
+.add-carrinho {
+    background-color: #8B4513;
+    color: #FFFFFF;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.add-carrinho:hover {
+    background-color: #A0522D;
+}
+
+#categorias {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.categoria-btn {
+    background: #F5F5DC;
+    border: 1px solid #8B4513;
+    padding: 0.5rem;
+    margin: 0 0.5rem;
+    cursor: pointer;
+    color: #8B4513;
+}
+
+.categoria-btn:hover {
+    background: #8B4513;
+    color: #FFFFFF;
+}
+
+footer {
+    background-color: #8B4513;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 1rem;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #FFFFFF;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #8B4513;
+    width: 80%;
+    max-width: 500px;
+}
+
+.close {
+    color: #8B4513;
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .produtos-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,140 @@
+// Dados simulados (usando variáveis em vez de localStorage para compatibilidade com CodePen)
+let produtos = [
+    { id: 1, nome: 'Sabonete de Aveia Natural', categoria: 'sabonetes', preco: 15.00, img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+    { id: 2, nome: 'Esfoliante de Café Orgânico', categoria: 'esfoliantes', preco: 20.00, img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+    { id: 3, nome: 'Batom Natural Vermelho', categoria: 'batons', preco: 25.00, img: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+    { id: 4, nome: 'Gloss Hidratante Natural', categoria: 'gloss', preco: 18.00, img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80' },
+];
+
+let clientes = []; // Simulado (não persiste no CodePen)
+let carrinho = [];
+let vendas = []; // Simulado
+let descontoGlobal = 0;
+
+// Carregar produtos
+function carregarProdutos(categoria = 'todos') {
+    const grid = document.getElementById('produtos-grid');
+    grid.innerHTML = '';
+    produtos.filter(p => categoria === 'todos' || p.categoria === categoria).forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'produto';
+        div.innerHTML = `
+            <img src="${p.img}" alt="${p.nome}">
+            <h3>${p.nome}</h3>
+            <p class="preco">R$ ${p.preco.toFixed(2)}</p>
+            <button class="add-carrinho" data-id="${p.id}">Adicionar ao Carrinho</button>
+        `;
+        grid.appendChild(div);
+    });
+}
+
+// Eventos
+document.addEventListener('DOMContentLoaded', () => {
+    carregarProdutos();
+    document.querySelectorAll('.categoria-btn').forEach(btn => {
+        btn.addEventListener('click', () => carregarProdutos(btn.dataset.categoria));
+    });
+    document.getElementById('produtos-grid').addEventListener('click', (e) => {
+        if (e.target.classList.contains('add-carrinho')) {
+            const id = e.target.dataset.id;
+            const produto = produtos.find(p => p.id == id);
+            carrinho.push(produto);
+            atualizarCarrinho();
+        }
+    });
+    // Modais
+    document.getElementById('login-btn').addEventListener('click', () => document.getElementById('modal-login').style.display = 'block');
+    document.getElementById('carrinho-btn').addEventListener('click', () => document.getElementById('modal-carrinho').style.display = 'block');
+    document.getElementById('admin-btn').addEventListener('click', () => document.getElementById('modal-admin').style.display = 'block');
+    document.querySelectorAll('.close').forEach(close => close.addEventListener('click', () => close.closest('.modal').style.display = 'none'));
+    // Formulários
+    document.getElementById('form-login').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('nome').value;
+        const email = document.getElementById('email').value;
+        clientes.push({ nome, email });
+        alert('Cadastrado!');
+        document.getElementById('modal-login').style.display = 'none';
+    });
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+        if (carrinho.length > 0) {
+            vendas.push({ cliente: clientes[clientes.length-1], itens: carrinho, total: calcularTotal() });
+            carrinho = [];
+            atualizarCarrinho();
+            alert('Compra finalizada!');
+        }
+    });
+    // Admin
+    document.getElementById('admin-login-btn').addEventListener('click', () => {
+        if (document.getElementById('admin-senha').value === 'admin123') {
+            document.getElementById('admin-panel').style.display = 'block';
+            carregarAdmin();
+        } else {
+            alert('Senha incorreta');
+        }
+    });
+    document.getElementById('editar-produto-btn').addEventListener('click', () => {
+        const select = document.getElementById('produto-select');
+        const id = select.value;
+        const novoNome = document.getElementById('novo-nome').value;
+        const novoPreco = parseFloat(document.getElementById('novo-preco').value);
+        const produto = produtos.find(p => p.id == id);
+        if (produto) {
+            produto.nome = novoNome || produto.nome;
+            produto.preco = novoPreco || produto.preco;
+            carregarProdutos();
+            alert('Produto editado!');
+        }
+    });
+    document.getElementById('aplicar-promocao-btn').addEventListener('click', () => {
+        descontoGlobal = parseFloat(document.getElementById('desconto-global').value) / 100;
+        alert('Promoção aplicada!');
+    });
+});
+
+function atualizarCarrinho() {
+    document.getElementById('carrinho-btn').textContent = `Carrinho (${carrinho.length})`;
+    const list = document.getElementById('carrinho-list');
+    list.innerHTML = '';
+    carrinho.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+        list.appendChild(li);
+    });
+    document.getElementById('total').textContent = `Total: R$ ${calcularTotal().toFixed(2)}`;
+}
+
+function calcularTotal() {
+    return carrinho.reduce((sum, item) => sum + item.preco * (1 - descontoGlobal), 0);
+}
+
+function carregarAdmin() {
+    // Vendas
+    const vendasList = document.getElementById('vendas-list');
+    vendasList.innerHTML = '';
+    vendas.forEach(v => {
+        const li = document.createElement('li');
+        li.textContent = `${v.cliente ? v.cliente.nome : 'Cliente'}: ${v.itens.length} itens - R$ ${v.total.toFixed(2)}`;
+        vendasList.appendChild(li);
+    });
+    const entradas = vendas.reduce((sum, v) => sum + v.total, 0);
+    const saidas = entradas * 0.3; // Estimativa
+    document.getElementById('calcula-vendas').textContent = `Entradas: R$ ${entradas.toFixed(2)} | Saídas (estimadas): R$ ${saidas.toFixed(2)} | Lucro: R$ ${(entradas - saidas).toFixed(2)}`;
+    // Produtos
+    const select = document.getElementById('produto-select');
+    select.innerHTML = '';
+    produtos.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p.id;
+        option.textContent = p.nome;
+        select.appendChild(option);
+    });
+    // Clientes
+    const clientesList = document.getElementById('clientes-list');
+    clientesList.innerHTML = '';
+    clientes.forEach(c => {
+        const li = document.createElement('li');
+        li.textContent = `${c.nome} - ${c.email}`;
+        clientesList.appendChild(li);
+    });
+}

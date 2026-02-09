@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraNatural - Produtos de Higiene Naturais</title>
+</head>
+<body>
+    <header>
+        <h1>TerraNatural</h1>
+        <nav>
+            <a href="#produtos">Produtos</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#contato">Contato</a>
+            <button id="carrinho-btn">Carrinho (0)</button>
+            <button id="login-btn">Login/Cadastro</button>
+            <button id="admin-btn">Admin</button>
+        </nav>
+    </header>
+    <section id="hero">
+        <h2>Higiene Natural para o Seu Dia a Dia</h2>
+        <p>Produtos orgânicos e sustentáveis: sabonetes, esfoliantes, batons e gloss.</p>
+    </section>
+    <section id="produtos">
+        <h2>Nossos Produtos</h2>
+        <div id="categorias">
+            <button class="categoria-btn" data-categoria="todos">Todos</button>
+            <button class="categoria-btn" data-categoria="sabonetes">Sabonetes</button>
+            <button class="categoria-btn" data-categoria="esfoliantes">Esfoliantes</button>
+            <button class="categoria-btn" data-categoria="batons">Batons</button>
+            <button class="categoria-btn" data-categoria="gloss">Gloss</button>
+        </div>
+        <div id="produtos-grid" class="produtos-grid">
+            <!-- Produtos serão carregados via JS -->
+        </div>
+    </section>
+    <section id="sobre">
+        <h2>Sobre Nós</h2>
+        <p>Em TerraNatural, oferecemos produtos de higiene feitos com ingredientes 100% naturais, sem químicos agressivos.</p>
+    </section>
+    <section id="contato">
+        <h2>Contato</h2>
+        <p>Email: contato@terranatural.com | Telefone: (11) 99999-9999</p>
+        <form id="form-contato">
+            <input type="text" placeholder="Nome" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Mensagem"></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+    <footer>
+        <p>&copy; 2023 TerraNatural. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Modal de Login/Cadastro -->
+    <div id="modal-login" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Login ou Cadastro</h3>
+            <form id="form-login">
+                <input type="text" id="nome" placeholder="Nome" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <button type="submit">Cadastrar/Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Carrinho -->
+    <div id="modal-carrinho" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Carrinho</h3>
+            <ul id="carrinho-list"></ul>
+            <p id="total">Total: R$ 0,00</p>
+            <button id="checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- Modal de Admin -->
+    <div id="modal-admin" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Painel Admin</h3>
+            <input type="password" id="admin-senha" placeholder="Senha">
+            <button id="admin-login-btn">Entrar</button>
+            <div id="admin-panel" style="display:none;">
+                <h4>Vendas</h4>
+                <ul id="vendas-list"></ul>
+                <p id="calcula-vendas">Entradas: R$ 0,00 | Saídas (estimadas): R$ 0,00 | Lucro: R$ 0,00</p>
+                <h4>Editar Produtos</h4>
+                <select id="produto-select"></select>
+                <input type="text" id="novo-nome" placeholder="Novo Nome">
+                <input type="number" id="novo-preco" placeholder="Novo Preço">
+                <button id="editar-produto-btn">Editar</button>
+                <h4>Editar Clientes</h4>
+                <ul id="clientes-list"></ul>
+                <h4>Promoções</h4>
+                <input type="number" id="desconto-global" placeholder="Desconto % Global">
+                <button id="aplicar-promocao-btn">Aplicar Promoção</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
